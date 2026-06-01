@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Heatmap</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgpu"></script>
+
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: #1b1b1b;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px 5px 10px 0;
+      font-size: 15px;
+    }
+
+    canvas {
+      width: 100%;
+      margin-top: 20px;
+      background: white;
+      border-radius: 8px;
+    }
+
+    #status {
+      color: lightgreen;
+    }
+
+    #progress {
+      color: orange;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <h1>AI Heatmap</h1>
+  <p></p>
+
+  <div class="card">
+    <b>Model Status:</b> <span id="status">Loading...</span>
+    <br><br>
+
+    <input type="file" id="fileInput" accept="image/*" />
+    <br>
+
+    <button onclick="loadImage()">Load Image</button>
+    <button onclick="runHeatmap()">Run Heatmap</button>
+    <button onclick="toggleOverlay()">Toggle Overlay</button>
+
+    <div id="progress"></div>
+
+    <canvas id="canvas"></canvas>
+  </div>
+
+</div>
+
+<script>
+let model;
+let originalImage = null;
+let overlayVisible = true;
+let heatmapData = null;
+
+const PATCH_H = 99;
+const PATCH_W = 200;
+const STRIDE_X = 40;
+const STRIDE_Y = 20;
+const BATCH_SIZE = 64;
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+// async function initModel() {
+//   model = await tf.loadLayersModel("./web_model/model.json");
+//   document.getElementById("status").textContent = "Model Loaded";
+//   console.log("Model loaded");
+//   console.log("Input shape:", model.inputs[0].shape);
+// }
+
+async function initModel() {
+  try {
+    await tf.setBackend("webgpu");
+  } catch {
+    await tf.setBackend("webgl");
+  }
+
+  await tf.ready();
+
+  model = await tf.loadLayersModel("./web_model/model.json");
+
+console.log("INPUT:", model.inputs[0].shape);
+console.log("OUTPUT:", model.outputs[0].shape);
+
+  document.getElementById("status").textContent =
+    "Model Loaded on " + tf.getBackend();
+}
+
+function loadImage() {
+  const file = document.getElementById("fileInput").files[0];
+
+  if (!file) {
+    alert("Please select an image");
+    return;
+  }
+
+  const img = new Image();
+  img.src = URL.createObjectURL(file);
+
+  img.onload = () => {
+    originalImage = img;
+
+    canvas.width = img.width;
+    canvas.height = img.height;
+
+    drawBaseImage();
+
+    document.getElementById("progress").textContent =
+      `Image loaded: ${img.width} x ${img.height}`;
+  };
+}
+
+function drawBaseImage() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(originalImage, 0, 0, canvas.width, canvas.height);
+}
+
+async function runHeatmap() {
+  if (!model || !originalImage) {
+    alert("Load model and image first");
+    return;
+  }
+
+  drawBaseImage();
+
+  const W = canvas.width;
+  const H = canvas.height;
+
+  const cols = Math.floor((W - PATCH_W) / STRIDE_X) + 1;
+  const rows = Math.floor((H - PATCH_H) / STRIDE_Y) + 1;
+
+  heatmapData = [];
+  let patches = [];
+  let positions = [];
+
+  const tempCanvas = document.createElement("canvas");
+  tempCanvas.width = PATCH_W;
+  tempCanvas.height = PATCH_H;
+  const tempCtx = tempCanvas.getContext("2d");
+
+  let total = rows * cols;
+  let done = 0;
+
+  for (let y = 0; y <= H - PATCH_H; y += STRIDE_Y) {
+    for (let x = 0; x <= W - PATCH_W; x += STRIDE_X) {
+
+      tempCtx.clearRect(0, 0, PATCH_W, PATCH_H);
+      tempCtx.drawImage(
+        originalImage,
+        x, y, PATCH_W, PATCH_H,
+        0, 0, PATCH_W, PATCH_H
+      );
+
+      const patchTensor = tf.browser.fromPixels(tempCanvas, 1)
+        .toFloat()
+        .div(255.0);
+
+      patches.push(patchTensor);
+      positions.push({ x, y });
+
+      if (patches.length === BATCH_SIZE) {
+        await predictBatch(patches, positions);
+        done += patches.length;
+
+        document.getElementById("progress").textContent =
+          `Processing ${done} / ${total}`;
+
+        patches = [];
+        positions = [];
+
+        await tf.nextFrame();
+      }
+    }
+  }
+
+  if (patches.length > 0) {
+    await predictBatch(patches, positions);
+    done += patches.length;
+  }
+
+  document.getElementById("progress").textContent =
+    "Heatmap completed";
+
+  renderHeatmap();
+}
+
+async function predictBatch(patches, positions) {
+  const batch = tf.stack(patches);
+
+  const prediction = model.predict(batch);
+  const scores = await prediction.array();
+
+  console.log("Prediction shape:", prediction.shape);
+  console.log("Scores sample:", scores[0]);
+
+  for (let i = 0; i < positions.length; i++) {
+
+    let score;
+
+    if (Array.isArray(scores[i])) {
+      // If model returns multiple values per patch, use the highest probability
+      //score = Math.max(...scores[i]);
+      score = scores[i][1];   // try class 1 first
+    } else {
+      // If model returns single value per patch
+      score = scores[i];
+    }
+
+    heatmapData.push({
+      x: positions[i].x,
+      y: positions[i].y,
+      score: score
+    });
+  }
+
+  patches.forEach(t => t.dispose());
+  batch.dispose();
+  prediction.dispose();
+}
+
+function renderHeatmap() {
+  drawBaseImage();
+
+  if (!overlayVisible || !heatmapData) return;
+
+  const W = canvas.width;
+  const H = canvas.height;
+
+  const low = 0.02;   // hide no-termination
+  const high = 0.25;  // boost weak termination probabilities
+
+  const heatCanvas = document.createElement("canvas");
+  heatCanvas.width = W;
+  heatCanvas.height = H;
+  const hctx = heatCanvas.getContext("2d");
+
+  for (const p of heatmapData) {
+    let v = (p.score - low) / (high - low);
+    v = Math.max(0, Math.min(1, v));
+
+    if (v <= 0) continue;
+
+    const cx = p.x + PATCH_W / 2;
+    const cy = p.y + PATCH_H / 2;
+
+    const radius = 40;
+    const grad = hctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+
+    grad.addColorStop(0.0, viridisRGBA(v, 0.55));
+    grad.addColorStop(1.0, viridisRGBA(v, 0.0));
+
+    hctx.fillStyle = grad;
+    hctx.beginPath();
+    hctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    hctx.fill();
+  }
+
+  ctx.drawImage(heatCanvas, 0, 0);
+  drawColorBar();
+}
+
+function viridisRGBA(v, alpha) {
+  v = Math.max(0, Math.min(1, v));
+
+  const stops = [
+    [0.00, [68, 1, 84]],
+    [0.25, [59, 82, 139]],
+    [0.50, [33, 145, 140]],
+    [0.75, [94, 201, 98]],
+    [1.00, [253, 231, 37]]
+  ];
+
+  for (let i = 0; i < stops.length - 1; i++) {
+    const [p0, c0] = stops[i];
+    const [p1, c1] = stops[i + 1];
+
+    if (v >= p0 && v <= p1) {
+      const t = (v - p0) / (p1 - p0);
+      const r = Math.round(c0[0] + t * (c1[0] - c0[0]));
+      const g = Math.round(c0[1] + t * (c1[1] - c0[1]));
+      const b = Math.round(c0[2] + t * (c1[2] - c0[2]));
+      return `rgba(${r},${g},${b},${alpha})`;
+    }
+  }
+
+  return 'rgba(253,231,37,${alpha})';
+}
+
+function probabilityColor(v) {
+  v = Math.max(0, Math.min(1, v));
+
+  const r = Math.floor(255 * v);
+  const g = Math.floor(255 * Math.min(1, v * 1.5));
+  const b = Math.floor(255 * (1 - v));
+
+  return `rgb(${r},${g},${b})`;
+}
+
+function drawColorBar() {
+  const barW = 20;
+  const barH = 180;
+  const x = canvas.width - 45;
+  const y = 40;
+
+  for (let i = 0; i < barH; i++) {
+    const v = 1 - i / barH;
+    ctx.fillStyle = probabilityColor(v);
+    ctx.fillRect(x, y + i, barW, 1);
+  }
+
+  ctx.fillStyle = "black";
+  ctx.font = "16px Arial";
+  ctx.fillText("1.0", x + 25, y + 5);
+  ctx.fillText("0.5", x + 25, y + barH / 2);
+  ctx.fillText("0.0", x + 25, y + barH);
+}
+
+function toggleOverlay() {
+  overlayVisible = !overlayVisible;
+  renderHeatmap();
+}
+
+initModel();
+</script>
+
+</body>
+</html>
