@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <title>AI Heatmap</title>
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgpu"></script>
-
+  <script src="js/tf.min.js"></script>
+  <script src="js/tf-backend-webgpu.min.js"></script>
   <style>
     body {
       margin: 0;
@@ -67,6 +66,7 @@
     <input type="file" id="fileInput" accept="image/*" />
     <br>
 
+    <button onclick="initModel()">Load Model</button>
     <button onclick="loadImage()">Load Image</button>
     <button onclick="runHeatmap()">Run Heatmap</button>
     <button onclick="toggleOverlay()">Toggle Overlay</button>
@@ -93,29 +93,44 @@ const BATCH_SIZE = 64;
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
-// async function initModel() {
-//   model = await tf.loadLayersModel("./web_model/model.json");
-//   document.getElementById("status").textContent = "Model Loaded";
-//   console.log("Model loaded");
-//   console.log("Input shape:", model.inputs[0].shape);
-// }
 
 async function initModel() {
-  try {
-    await tf.setBackend("webgpu");
-  } catch {
-    await tf.setBackend("webgl");
+  if (model) {
+    document.getElementById("status").textContent =
+      //"Model already loaded on " + tf.getBackend();
+      "Model already loaded!";
+    return;
   }
 
-  await tf.ready();
+  document.getElementById("status").textContent = "Loading model...";
 
-  model = await tf.loadLayersModel("./web_model/model.json");
+  try {
+    await tf.ready();
 
-console.log("INPUT:", model.inputs[0].shape);
-console.log("OUTPUT:", model.outputs[0].shape);
+    try {
+      await tf.setBackend("webgpu");
+      await tf.ready();
+    } catch (e) {
+      console.warn("WebGPU failed, using WebGL", e);
+      await tf.setBackend("webgl");
+      await tf.ready();
+    }
 
-  document.getElementById("status").textContent =
-    "Model Loaded on " + tf.getBackend();
+    model = await tf.loadLayersModel("./web_model/model.json");
+
+    console.log("TFJS:", tf.version.tfjs);
+    console.log("Backend:", tf.getBackend());
+    console.log("INPUT:", model.inputs[0].shape);
+    console.log("OUTPUT:", model.outputs[0].shape);
+
+    document.getElementById("status").textContent =
+      "Model Loaded ";// + tf.getBackend();
+
+  } catch (err) {
+    console.error(err);
+    document.getElementById("status").textContent =
+      "Model loading failed";
+  }
 }
 
 function loadImage() {
@@ -258,8 +273,8 @@ function renderHeatmap() {
   const W = canvas.width;
   const H = canvas.height;
 
-  const low = 0.02;   // hide no-termination
-  const high = 0.25;  // boost weak termination probabilities
+  const low = 0.0;   // hide no-termination
+  const high = 0.1;  // boost weak termination probabilities
 
   const heatCanvas = document.createElement("canvas");
   heatCanvas.width = W;
@@ -270,7 +285,7 @@ function renderHeatmap() {
     let v = (p.score - low) / (high - low);
     v = Math.max(0, Math.min(1, v));
 
-    if (v <= 0) continue;
+    if (v <= 0.05) continue;
 
     const cx = p.x + PATCH_W / 2;
     const cy = p.y + PATCH_H / 2;
@@ -278,8 +293,19 @@ function renderHeatmap() {
     const radius = 40;
     const grad = hctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
 
-    grad.addColorStop(0.0, viridisRGBA(v, 0.55));
-    grad.addColorStop(1.0, viridisRGBA(v, 0.0));
+    // grad.addColorStop(0.0, viridisRGBA(v, 0.55));
+    // grad.addColorStop(1.0, viridisRGBA(v, 0.0));
+    const alpha = Math.max(0, Math.min(1, v));
+
+    grad.addColorStop(
+        0.0,
+        viridisRGBA(v, alpha)
+    );
+
+    grad.addColorStop(
+        1.0,
+        viridisRGBA(v, 0.0)
+    );
 
     hctx.fillStyle = grad;
     hctx.beginPath();
@@ -352,7 +378,7 @@ function toggleOverlay() {
   renderHeatmap();
 }
 
-initModel();
+//initModel();
 </script>
 
 </body>
