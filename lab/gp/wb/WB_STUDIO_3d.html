@@ -1,0 +1,1397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Well Body Studio V9 — Geological Workspace</title>
+    <style>
+      :root {
+        font:
+          13px system-ui,
+          Segoe UI,
+          Arial;
+        color: #dce9f7;
+        background: #081321;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+      }
+      button {
+        background: #214362;
+        color: #e9f5ff;
+        border: 1px solid #365b7b;
+        border-radius: 6px;
+        padding: 7px 10px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #32648a;
+      }
+      button.primary {
+        background: #07899a;
+        border-color: #0aa9b5;
+      }
+      button:disabled {
+        opacity: 0.4;
+      }
+      input,
+      textarea,
+      select {
+        background: #091a2e;
+        color: #e7f4ff;
+        border: 1px solid #38516a;
+        border-radius: 5px;
+        padding: 7px;
+        width: 100%;
+      }
+      input[type="checkbox"] {
+        width: auto;
+        accent-color: #08b9c6;
+      }
+      input[type="file"] {
+        font-size: 11px;
+      }
+      label {
+        font-size: 11px;
+        color: #a8c1d9;
+        display: block;
+        margin-bottom: 4px;
+      }
+      header {
+        height: 47px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #14263e;
+        padding: 0 16px;
+        border-bottom: 1px solid #30445e;
+      }
+      header strong {
+        font-size: 16px;
+      }
+      header span {
+        font-size: 11px;
+        color: #a8bed6;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 300px minmax(300px, 1fr) 350px;
+        gap: 8px;
+        height: calc(100vh - 47px);
+        padding: 8px;
+      }
+      .panel {
+        overflow: auto;
+        min-height: 0;
+      }
+      .card {
+        background: #13253c;
+        border: 1px solid #29425f;
+        border-radius: 9px;
+        padding: 12px;
+        margin-bottom: 9px;
+      }
+      .card h3 {
+        margin: 0 0 10px;
+        font-size: 13px;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 8px 0;
+      }
+      .small {
+        font-size: 11px;
+        color: #a8c1d9;
+        line-height: 1.5;
+      }
+      .viewer-wrap {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+        gap: 8px;
+      }
+      .viewer {
+        position: relative;
+        flex: 1;
+        min-height: 250px;
+        background: #06111f;
+        border: 1px solid #30445f;
+        border-radius: 9px;
+        overflow: hidden;
+        resize: both;
+      }
+      #scene {
+        display: block;
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+        touch-action: none;
+      }
+      .hud {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: #0c2037df;
+        border-radius: 7px;
+        padding: 10px;
+        pointer-events: none;
+        font-size: 11px;
+        line-height: 1.6;
+      }
+      .viewbar {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        display: flex;
+        gap: 5px;
+      }
+      .viewbar button {
+        padding: 5px 8px;
+      }
+      .status {
+        background: #0c2034;
+        padding: 9px;
+        border-radius: 6px;
+        font-size: 11px;
+        color: #9fd7e4;
+      }
+      .tabs {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+      .tabs button {
+        font-size: 11px;
+        padding: 7px;
+      }
+      .tabs button.active {
+        background: #07899a;
+      }
+      .tab {
+        display: none;
+      }
+      .tab.active {
+        display: block;
+      }
+      .treeitem {
+        border: 1px solid #29435e;
+        border-radius: 6px;
+        margin: 5px 0;
+        padding: 8px;
+      }
+      .treehead {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .treehead strong {
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .treeitem .actions {
+        margin: 5px 0 0;
+      }
+      .treeitem button {
+        font-size: 10px;
+        padding: 4px 6px;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 7px;
+      }
+      .metric {
+        background: #0d2236;
+        border-radius: 7px;
+        padding: 10px;
+        min-width: 0;
+      }
+      .metric b {
+        color: #52d3df;
+        font-size: 16px;
+        display: block;
+      }
+      .metric span {
+        font-size: 10px;
+        color: #adc4d9;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 11px;
+      }
+      th,
+      td {
+        border-bottom: 1px solid #2c4560;
+        padding: 7px 5px;
+        text-align: left;
+      }
+      th {
+        color: #9fc7dc;
+      }
+      td {
+        word-break: break-word;
+      }
+      .scrolltable {
+        overflow: auto;
+        max-height: 380px;
+      }
+      .chart {
+        width: 100%;
+        height: 245px;
+        background: #081a2d;
+        border: 1px solid #30465d;
+        border-radius: 7px;
+        touch-action: none;
+        cursor: crosshair;
+      }
+      .toggles {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 7px 0;
+      }
+      .toggles label {
+        font-size: 12px;
+      }
+      .footer {
+        font-size: 11px;
+        color: #a8bfd7;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 90px;
+      }
+      details summary {
+        cursor: pointer;
+        color: #d2e7f6;
+      }
+      #profileRows {
+        max-height: 170px;
+        overflow: auto;
+      }
+      #profileRows input {
+        padding: 4px;
+      }
+      #profileRows .grid2 {
+        margin: 4px 0;
+      }
+      @media (max-width: 1100px) {
+        .layout {
+          grid-template-columns: 250px minmax(280px, 1fr);
+          height: auto;
+          min-height: calc(100vh - 47px);
+        }
+        .right {
+          grid-column: 1/-1;
+        }
+        .viewer {
+          height: 65vh;
+          flex: none;
+        }
+      }
+      @media (max-width: 650px) {
+        .layout {
+          display: block;
+        }
+        .viewer {
+          height: 55vh;
+        }
+        .metrics {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .layout {
+        grid-template-columns: 315px minmax(320px, 1fr) 425px;
+      }
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+      .tabs button {
+        font-size: 12px;
+        padding: 12px 7px;
+        min-height: 42px;
+        text-align: center;
+      }
+      .tabs button:last-child:nth-child(odd) {
+        grid-column: 1/-1;
+      }
+      .right .card {
+        min-height: 65vh;
+      }
+      .treeitem {
+        padding: 11px;
+      }
+      .treeitem .actions button {
+        font-size: 11px;
+        padding: 7px 9px;
+      }
+      .surface-item {
+        border: 1px solid #36516c;
+        border-radius: 8px;
+        padding: 10px;
+        margin: 8px 0;
+        background: #0d2237;
+      }
+      .surface-item .actions {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .surface-item input[type="checkbox"] {
+        width: auto;
+      }
+      #surfaceTable {
+        max-height: 160px;
+        overflow: auto;
+      }
+      .hint {
+        border-left: 3px solid #0b9cac;
+        padding: 8px 10px;
+        background: #0a2033;
+        margin: 8px 0;
+        font-size: 11px;
+        color: #bad9ed;
+      }
+      textarea {
+        min-height: 120px;
+      }
+      @media (max-width: 1100px) {
+        .layout {
+          grid-template-columns: 260px minmax(280px, 1fr);
+        }
+        .right {
+          grid-column: 1/-1;
+        }
+        .right .card {
+          min-height: 0;
+        }
+      }
+      @media (max-width: 650px) {
+        .layout {
+          display: block;
+        }
+      }
+
+      /* V8 visual system — keeps all existing element IDs and geometry logic intact */
+      :root {
+        font:
+          14px/1.45 Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+        color: #e9f1fc;
+        background: #09111d;
+        --bg: #09111d;
+        --panel: #111e30;
+        --panel2: #16263b;
+        --border: #2b4059;
+        --muted: #9db1c9;
+        --accent: #25bfd1;
+        --accent2: #55d7c3;
+      }
+      body {
+        background: radial-gradient(circle at 70% 0%, #10243b 0%, #09111d 55%);
+        letter-spacing: 0.05px;
+      }
+      header {
+        height: 64px;
+        background: #101c2cf5;
+        border-bottom: 1px solid #2a3e57;
+        padding: 0 22px;
+        box-shadow: 0 4px 22px #0003;
+      }
+      header strong {
+        font-size: 19px;
+        letter-spacing: -0.5px;
+        font-weight: 750;
+      }
+      header strong em {
+        font-style: normal;
+        color: #6ed4e1;
+      }
+      header .version {
+        font-size: 10px;
+        color: #88d9e1;
+        background: #164354;
+        border: 1px solid #28677a;
+        padding: 4px 7px;
+        border-radius: 20px;
+        margin-left: 7px;
+        vertical-align: middle;
+        letter-spacing: 1px;
+      }
+      .brand-mark {
+        display: inline-grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        background: #154b61;
+        border-radius: 9px;
+        color: #7de2e9;
+        margin-right: 8px;
+      }
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #a5bed0;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.1px;
+      }
+      .offline-dot,
+      .live-indicator {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        background: #44d7b3;
+        border-radius: 50%;
+        box-shadow: 0 0 10px #44d7b377;
+      }
+      .header-right button {
+        font-size: 12px;
+        letter-spacing: 0;
+        margin-left: 12px;
+      }
+      .layout {
+        height: calc(100vh - 64px);
+        grid-template-columns: minmax(300px, 325px) minmax(360px, 1fr) minmax(
+            350px,
+            410px
+          );
+        gap: 12px;
+        padding: 12px;
+        transition: grid-template-columns 0.2s ease;
+      }
+      .panel {
+        scrollbar-width: thin;
+        scrollbar-color: #38536c transparent;
+        padding-right: 3px;
+      }
+      .panel-heading {
+        padding: 12px 12px 14px;
+      }
+      .eyebrow {
+        font-size: 10px;
+        color: #56c8d8;
+        font-weight: 800;
+        letter-spacing: 1.8px;
+      }
+      .panel-heading h2,
+      .workspace-heading h2 {
+        margin: 3px 0;
+        font-size: 20px;
+        letter-spacing: -0.65px;
+        font-weight: 750;
+      }
+      .panel-heading p {
+        font-size: 12px;
+        color: #9bb0c7;
+        margin: 5px 0 0;
+        line-height: 1.5;
+      }
+      .quick-nav {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+        padding: 0 3px 12px;
+      }
+      .quick-nav button {
+        font-size: 11px;
+        padding: 9px 3px;
+        background: #172a40;
+        border-radius: 9px;
+      }
+      .card {
+        background: linear-gradient(155deg, #16263b, #101e31);
+        border: 1px solid #293e56;
+        border-radius: 13px;
+        padding: 17px;
+        margin-bottom: 12px;
+        box-shadow: 0 5px 15px #0000001c;
+      }
+      .card h3 {
+        font-size: 14px;
+        font-weight: 750;
+        letter-spacing: -0.15px;
+        margin: 0 0 13px;
+        color: #f0f6fd;
+      }
+      .card .small {
+        color: #a6b8cb;
+        font-size: 11px;
+        line-height: 1.65;
+      }
+      .card label {
+        color: #b3c6d9;
+        font-size: 11px;
+        font-weight: 600;
+        margin: 7px 0 5px;
+      }
+      button {
+        background: #213c57;
+        border: 1px solid #385a78;
+        border-radius: 9px;
+        padding: 9px 12px;
+        font-size: 12px;
+        font-weight: 650;
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          transform 0.12s;
+        white-space: normal;
+      }
+      button:hover {
+        background: #305476;
+        border-color: #5c8ba6;
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      button.primary {
+        background: linear-gradient(110deg, #0e96aa, #087e91);
+        border-color: #1db6c6;
+        color: white;
+        box-shadow: 0 3px 12px #068a9d2a;
+      }
+      button.primary:hover {
+        background: #0bb0c1;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      select:focus-visible {
+        outline: 2px solid #38d0df;
+        outline-offset: 2px;
+      }
+      input,
+      select,
+      textarea {
+        background: #0b1829;
+        border: 1px solid #354c65;
+        border-radius: 9px;
+        padding: 10px;
+        color: #e9f4ff;
+        min-width: 0;
+      }
+      input:hover,
+      textarea:hover,
+      select:hover {
+        border-color: #54738d;
+      }
+      textarea {
+        min-height: 112px;
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: #698199;
+      }
+      .grid2 {
+        gap: 10px;
+      }
+      .actions {
+        gap: 7px;
+        margin: 13px 0 5px;
+      }
+      .workspace-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 5px 4px 9px;
+      }
+      .workspace-heading h2 {
+        font-size: 19px;
+      }
+      .workspace-note {
+        font-size: 11px;
+        color: #6dd8bd;
+        background: #10332e;
+        border: 1px solid #225b51;
+        padding: 6px 9px;
+        border-radius: 20px;
+      }
+      .viewer-wrap {
+        gap: 10px;
+      }
+      .viewer {
+        border: 1px solid #2d4863;
+        border-radius: 15px;
+        background: radial-gradient(
+          ellipse at 50% 38%,
+          #102b41 0%,
+          #091726 58%,
+          #07111e 100%
+        );
+        box-shadow:
+          inset 0 0 55px #0005,
+          0 8px 24px #0002;
+        min-height: 340px;
+      }
+      .hud {
+        top: 16px;
+        left: 16px;
+        background: #10243adf;
+        border: 1px solid #2b465c;
+        border-radius: 11px;
+        padding: 12px 14px;
+        backdrop-filter: blur(8px);
+        font-size: 11px;
+        line-height: 1.7;
+      }
+      .hud b {
+        font-size: 13px;
+      }
+      .hud #hudCount {
+        color: #a5bbd1;
+        margin-top: 4px;
+      }
+      .legend {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+        color: #bed0df;
+      }
+      .legend span {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+      }
+      .legend i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+      .viewer-help {
+        position: absolute;
+        bottom: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #9db2c7;
+        background: #102339df;
+        border: 1px solid #29445b;
+        border-radius: 24px;
+        padding: 6px 13px;
+        font-size: 10px;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+      .viewbar {
+        top: 16px;
+        right: 16px;
+      }
+      .viewbar button {
+        padding: 8px 10px;
+        background: #1a344bdb;
+      }
+      .status {
+        background: #10283b;
+        border: 1px solid #28536b;
+        color: #92d6e4;
+        padding: 10px 13px;
+        border-radius: 9px;
+        font-size: 12px;
+      }
+      .metrics {
+        gap: 9px;
+      }
+      .metric {
+        background: linear-gradient(140deg, #14273b, #0e2031);
+        border: 1px solid #2b4359;
+        border-radius: 11px;
+        padding: 12px;
+      }
+      .metric b {
+        font-size: 20px;
+        letter-spacing: -0.5px;
+        color: #6ad9e5;
+      }
+      .metric span {
+        font-size: 10px;
+        color: #a4b9cb;
+      }
+      .right .card {
+        min-height: 0;
+      }
+      .tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px;
+        padding: 5px;
+        background: #0b1a2b;
+        border: 1px solid #263c53;
+        border-radius: 11px;
+        margin-bottom: 17px;
+      }
+      .tabs button {
+        min-height: 46px;
+        padding: 8px 5px;
+        font-size: 11px;
+        background: transparent;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        line-height: 1.3;
+        color: #a9bfd4;
+      }
+      .tabs button:last-child:nth-child(odd) {
+        grid-column: auto;
+      }
+      .tabs button:hover {
+        background: #1a334b;
+      }
+      .tabs button.active {
+        background: #164e62;
+        color: #9cf0f2;
+        border: 1px solid #277e8d;
+        box-shadow: 0 2px 8px #0003;
+      }
+      .treeitem,
+      .surface-item {
+        background: #0d1d2f;
+        border: 1px solid #304963;
+        border-radius: 10px;
+        padding: 12px;
+        margin: 9px 0;
+      }
+      .treeitem .actions button {
+        padding: 7px 10px;
+      }
+      .chart {
+        height: 300px;
+        border-radius: 10px;
+        background: #0a1b2c;
+      }
+      .scrolltable {
+        max-height: 55vh;
+        border: 1px solid #2b4259;
+        border-radius: 9px;
+      }
+      th {
+        position: sticky;
+        top: 0;
+        background: #172b40;
+        z-index: 1;
+      }
+      td,
+      th {
+        padding: 10px 8px;
+      }
+      .tab h3 {
+        font-size: 15px;
+      }
+      .toggles {
+        padding: 10px;
+        background: #0e2032;
+        border-radius: 10px;
+        gap: 9px 15px;
+      }
+      .layout.tools-collapsed {
+        grid-template-columns: 0 minmax(360px, 1fr) minmax(350px, 410px);
+      }
+      .layout.tools-collapsed > .tools-panel {
+        visibility: hidden;
+        overflow: hidden;
+        padding: 0;
+      }
+      .layout.tools-collapsed > .tools-panel * {
+        pointer-events: none;
+      }
+      @media (max-width: 1250px) {
+        .layout {
+          grid-template-columns: 285px minmax(300px, 1fr);
+          height: auto;
+          min-height: calc(100vh - 64px);
+        }
+        .right {
+          grid-column: 1/-1;
+        }
+        .right .card {
+          min-height: 0;
+        }
+        .viewer {
+          height: 68vh;
+          flex: none;
+        }
+        .layout.tools-collapsed {
+          grid-template-columns: 0 minmax(300px, 1fr);
+        }
+        .tabs {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 700px) {
+        header {
+          padding: 0 12px;
+        }
+        .header-right > span:not(.offline-dot) {
+          display: none;
+        }
+        .layout,
+        .layout.tools-collapsed {
+          display: flex;
+          flex-direction: column;
+          height: auto;
+          padding: 8px;
+        }
+        .tools-panel {
+          visibility: visible !important;
+        }
+        .layout.tools-collapsed > .tools-panel {
+          display: none;
+        }
+        .viewer {
+          height: 60vh;
+          min-height: 360px;
+          resize: none;
+        }
+        .metrics {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .viewer-help {
+          font-size: 9px;
+          max-width: 94%;
+          white-space: normal;
+          text-align: center;
+        }
+        .tabs {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .header-right button {
+          margin-left: 3px;
+        }
+      }
+
+      /* V9: readable Object Explorer and clearer interaction */
+      .right {
+        font-size: 15px;
+      }
+      .right .panel-heading h2 {
+        font-size: 24px;
+      }
+      .right .tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .right .tabs button {
+        font-size: 15px;
+        font-weight: 650;
+        min-height: 54px;
+        padding: 11px 8px;
+      }
+      .right .treeitem {
+        padding: 14px;
+        margin: 10px 0;
+      }
+      .right .treehead strong {
+        font-size: 17px;
+      }
+      .right .treeitem .small {
+        font-size: 13px;
+      }
+      .right .treeitem button {
+        font-size: 13px;
+        padding: 9px 11px;
+      }
+      .right h3 {
+        font-size: 17px;
+      }
+      .right label,
+      .right .toggles label {
+        font-size: 14px;
+      }
+      .right .small,
+      .right .footer {
+        font-size: 13px;
+      }
+      .right input,
+      .right select {
+        font-size: 14px;
+      }
+      .right table {
+        font-size: 13px;
+      }
+      .right .card {
+        padding: 16px;
+      }
+      .right .actions button {
+        font-size: 13px;
+      }
+      .right .panel-heading p {
+        font-size: 14px;
+      }
+      .viewer-tools {
+        position: absolute;
+        right: 14px;
+        bottom: 52px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        max-width: calc(100% - 28px);
+        background: #10263ce8;
+        border: 1px solid #35526c;
+        padding: 10px 12px;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px #0005;
+      }
+      .viewer-tools label {
+        font-size: 12px;
+        color: #d6e8f7;
+        margin: 0;
+      }
+      .viewer-tools input[type="range"] {
+        width: 100px;
+        padding: 0;
+        accent-color: #29bfd2;
+      }
+      .viewer-tools select {
+        width: auto;
+        padding: 5px;
+        font-size: 12px;
+      }
+      .viewer-tools button {
+        font-size: 12px;
+        padding: 5px 9px;
+      }
+      .viewer-help {
+        bottom: 10px;
+      }
+      .viewer-tools .value {
+        min-width: 32px;
+        color: #7be2e9;
+        font-size: 12px;
+      }
+      @media (max-width: 700px) {
+        .viewer-tools {
+          bottom: 45px;
+          left: 8px;
+          right: 8px;
+          max-width: none;
+        }
+        .viewer-tools input[type="range"] {
+          width: 65px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong
+        ><span class="brand-mark">◈</span> Well Body <em>Studio</em>
+        <span class="version">V9</span></strong
+      >
+      <div class="header-right">
+        <span class="offline-dot"></span><span>OFFLINE WORKSPACE</span
+        ><button
+          type="button"
+          id="compactToggle"
+          title="Expand or collapse the left tools panel"
+        >
+          ☰ Tools
+        </button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside class="panel tools-panel">
+        <div class="panel-heading">
+          <div class="eyebrow">BUILD & IMPORT</div>
+          <h2>Geometry tools</h2>
+          <p>Create caverns, import points and add depth horizons.</p>
+        </div>
+        <div class="quick-nav">
+          <button type="button" data-jump="0">＋ Create</button
+          ><button type="button" data-jump="1">♧ Wells</button
+          ><button type="button" data-jump="2">⇧ XYZ</button
+          ><button type="button" data-jump="3">▱ Surfaces</button>
+        </div>
+        <section class="card">
+          <h3>1 · Create body</h3>
+          <div class="grid2">
+            <div>
+              <label>Shape</label
+              ><select id="shape">
+                <option value="pear">Pear / funnel</option>
+                <option value="cylinder">Cylinder</option>
+                <option value="cone">Cone</option>
+                <option value="stepped">Stepped</option>
+                <option value="hourglass">Hourglass</option>
+                <option value="custom">Custom profile</option>
+              </select>
+            </div>
+            <div>
+              <label>Well name</label><input id="wellName" value="Well-1" />
+            </div>
+            <div>
+              <label>Well X (m)</label
+              ><input id="wx" type="number" value="500000" />
+            </div>
+            <div>
+              <label>Well Y (m)</label
+              ><input id="wy" type="number" value="2900000" />
+            </div>
+            <div>
+              <label>Top Z (m)</label
+              ><input id="top" type="number" value="1000" />
+            </div>
+            <div>
+              <label>Bottom Z (m)</label
+              ><input id="bottom" type="number" value="1500" />
+            </div>
+            <div>
+              <label>Top diameter (m)</label
+              ><input id="dtop" type="number" value="25" />
+            </div>
+            <div>
+              <label>Maximum diameter (m)</label
+              ><input id="dmax" type="number" value="220" />
+            </div>
+            <div>
+              <label>Bottom diameter (m)</label
+              ><input id="dbottom" type="number" value="170" />
+            </div>
+            <div>
+              <label>Surface step Z (m)</label
+              ><input id="surfstep" type="number" value="10" />
+            </div>
+            <div>
+              <label>Interior XY step (m)</label
+              ><input id="xystep" type="number" value="20" />
+            </div>
+            <div>
+              <label>Interior Z step (m)</label
+              ><input id="zstep" type="number" value="20" />
+            </div>
+          </div>
+          <div class="actions">
+            <button class="primary" id="create">Generate body + points</button
+            ><button id="clearGen">Clear generated</button>
+          </div>
+          <div class="small">
+            Custom diameter–depth points can be edited in the right panel. Z
+            increases downward (depth).
+          </div>
+        </section>
+        <section class="card">
+          <h3>2 · Add wells (manual or Excel)</h3>
+          <div class="small">
+            Type one well in Section 1 and click Generate, or paste multiple
+            wells below from Excel. Columns: WELL, X, Y, TOP, BOTTOM. Each row
+            creates a separate body.
+          </div>
+          <textarea
+            id="wellsPaste"
+            spellcheck="false"
+            placeholder="WELL&#9;X&#9;Y&#9;TOP&#9;BOTTOM&#10;A-1&#9;500000&#9;2900000&#9;1000&#9;1500"
+          ></textarea>
+          <div class="actions">
+            <button id="pasteWells">Create pasted wells</button
+            ><button id="importWells">Load well CSV</button
+            ><input id="wellFile" type="file" accept=".csv,.txt,.xyz" hidden />
+          </div>
+        </section>
+        <section class="card">
+          <h3>3 · Import existing XYZ shapes</h3>
+          <div class="small">
+            Load CSV/TXT or paste X, Y, Z points from Excel. Optional BODY or
+            WELL column groups multiple shapes.
+          </div>
+          <label>Imported body name</label
+          ><input id="importName" value="Imported-1" /><textarea
+            id="xyzPaste"
+            placeholder="BODY&#9;X&#9;Y&#9;Z&#10;Cavern-A&#9;500010&#9;2900020&#9;1100"
+          ></textarea>
+          <div class="actions">
+            <button id="pasteXYZ">Add pasted XYZ</button
+            ><button id="importXYZ">Load XYZ file</button
+            ><input id="xyzFile" type="file" accept=".csv,.txt,.xyz" hidden />
+          </div>
+          <div class="grid2">
+            <div>
+              <label>Slice thickness (m)</label
+              ><input id="slice" type="number" value="20" min="1" />
+            </div>
+            <div>
+              <label>Max generated points / body</label
+              ><input id="limit" type="number" value="250000" min="100" />
+            </div>
+          </div>
+          <div class="actions">
+            <button class="primary" id="fillSelected">
+              Fill selected imported shapes
+            </button>
+          </div>
+          <p class="small">
+            Imported surface reconstruction uses convex cross-sections. Volume
+            and fill can be inaccurate for concave or open surfaces.
+          </p>
+        </section>
+        <section class="card">
+          <h3>4 · Import depth surface (XYZ)</h3>
+          <div class="small">
+            Load or paste a gridded depth horizon as X, Y, Z. Surface points are
+            displayed separately from well bodies. Supports CSV, TXT and Excel
+            tab-separated columns.
+          </div>
+          <label>Surface name</label
+          ><input id="depthName" value="Top Salt Surface" /><label
+            >Paste depth surface XYZ</label
+          ><textarea
+            id="depthPaste"
+            spellcheck="false"
+            placeholder="X&#9;Y&#9;Z&#10;500000&#9;2900000&#9;950&#10;500100&#9;2900000&#9;960"
+          ></textarea>
+          <div class="actions">
+            <button id="addDepth" class="primary">Add pasted surface</button
+            ><button id="loadDepth">Load depth CSV / TXT</button
+            ><input type="file" id="depthFile" accept=".csv,.txt,.xyz" hidden />
+          </div>
+          <div class="hint">
+            A depth surface is a reference horizon, not a closed 3D body. Its
+            volume is not calculated. Use the Data tree to show, hide, zoom or
+            remove it.
+          </div>
+        </section>
+      </aside>
+      <main class="viewer-wrap">
+        <div class="workspace-heading">
+          <div>
+            <div class="eyebrow">INTERACTIVE WORKSPACE</div>
+            <h2>3D geometry viewer</h2>
+          </div>
+          <div class="workspace-note">● Local processing</div>
+        </div>
+        <div class="viewer" id="viewer">
+          <canvas id="scene"></canvas>
+          <div class="hud">
+            <b><span class="live-indicator"></span> 3D scene</b>
+            <div id="hudCount">No bodies loaded</div>
+            <div class="legend">
+              <span><i style="background: #54baff"></i> Surface</span
+              ><span><i style="background: #37d8b0"></i> Interior</span
+              ><span><i style="background: #ffbd6a"></i> Imported</span>
+            </div>
+          </div>
+          <div class="viewer-tools">
+            <label for="opacitySlider">Opacity</label
+            ><input
+              id="opacitySlider"
+              type="range"
+              min="5"
+              max="100"
+              value="45"
+            /><span id="opacityValue" class="value">45%</span
+            ><label for="zExag">Vertical ×</label
+            ><select id="zExag">
+              <option value="1">1×</option>
+              <option value="2">2×</option>
+              <option value="3">3×</option>
+              <option value="5">5×</option>
+              <option value="10">10×</option></select
+            ><label><input id="meshEdges" type="checkbox" /> Mesh edges</label
+            ><button id="viewTop" type="button">Top view</button
+            ><button id="viewSide" type="button">Side view</button>
+          </div>
+          <div class="viewer-help">
+            Drag rotate &nbsp;·&nbsp; Shift + drag pan &nbsp;·&nbsp; Scroll zoom
+          </div>
+          <div class="viewbar">
+            <button id="fitAll" title="Fit all visible bodies">
+              ⛶ Fit scene</button
+            ><button id="resetView" title="Reset camera">↺ Reset</button>
+          </div>
+        </div>
+        <div class="status" id="status">
+          Ready. Generate a body or import XYZ points.
+        </div>
+        <div class="metrics">
+          <div class="metric"><b id="mBodies">0</b><span>Bodies</span></div>
+          <div class="metric">
+            <b id="mSurface">0</b><span>Surface / original points</span>
+          </div>
+          <div class="metric">
+            <b id="mInterior">0</b><span>Interior points</span>
+          </div>
+          <div class="metric">
+            <b id="mBbl">0</b><span>Total estimated US bbl</span>
+          </div>
+        </div>
+      </main>
+      <aside class="panel right">
+        <div class="panel-heading">
+          <div class="eyebrow">INSPECT & ANALYZE</div>
+          <h2>Object explorer</h2>
+          <p>Control layers, profiles, exports and volume.</p>
+        </div>
+        <section class="card">
+          <div class="tabs" id="tabs">
+            <button class="active" data-tab="tree">Data tree</button
+            ><button data-tab="display">Display & export</button
+            ><button data-tab="profile">Diameter–depth</button
+            ><button data-tab="volumes">Body volumes</button
+            ><button data-tab="info">Well information</button
+            ><button data-tab="surfaces">Depth surfaces</button>
+          </div>
+          <div id="tree" class="tab active">
+            <div class="actions">
+              <button id="showAll">Show all</button
+              ><button id="hideAll">Hide all</button>
+            </div>
+            <div id="treeItems"></div>
+            <h3 style="margin-top: 18px">Depth surfaces</h3>
+            <div id="surfaceTree"></div>
+          </div>
+          <div id="surfaces" class="tab">
+            <h3>Loaded depth surfaces</h3>
+            <div id="surfaceTable"></div>
+            <div class="actions">
+              <button id="exportDepth">
+                Export visible depth surfaces XYZ
+              </button>
+            </div>
+            <p class="small">
+              Surface Z is assumed to use the same vertical units and depth sign
+              convention as the wells. Point clouds are rendered with
+              nearest-neighbor connections where a regular grid is detected; no
+              volumetric interpolation is performed.
+            </p>
+          </div>
+          <div id="display" class="tab">
+            <h3>Display mode</h3>
+            <select id="mode">
+              <option value="both">Sweep body + points</option>
+              <option value="sweep">Sweep body</option>
+              <option value="points">Original and surface points</option>
+              <option value="interior">Resampled interior points</option>
+              <option value="all">All points + sweep body</option>
+            </select>
+            <div class="toggles">
+              <label
+                ><input type="checkbox" id="wellsVisible" checked /> Wells
+                on/off</label
+              ><label
+                ><input type="checkbox" id="surfVisible" checked />
+                Surface</label
+              ><label
+                ><input type="checkbox" id="origVisible" checked /> Original
+                XYZ</label
+              ><label
+                ><input type="checkbox" id="interVisible" checked />
+                Interior</label
+              >
+            </div>
+            <div class="grid2">
+              <div>
+                <label>Max preview points</label
+                ><input id="previewLimit" type="number" value="16000" />
+              </div>
+              <div>
+                <label>Point size (px)</label
+                ><input
+                  id="pointSize"
+                  type="number"
+                  value="2"
+                  min="1"
+                  max="8"
+                />
+              </div>
+            </div>
+            <div class="actions">
+              <button id="exportAll">Export all XYZ CSV</button
+              ><button id="exportSelected">Export selected body</button
+              ><button id="exportNew">Export new interior</button
+              ><button id="exportWells">Export wells CSV</button
+              ><button id="exportVolume">Export volume table</button>
+            </div>
+            <p class="small">
+              CSV exports include full point arrays, not only the preview
+              subset. To avoid browser memory problems, generate moderate point
+              counts per body.
+            </p>
+          </div>
+          <div id="profile" class="tab">
+            <h3>Diameter vs. Depth Editor</h3>
+            <canvas class="chart" id="profileChart"></canvas>
+            <p class="small">
+              Drag yellow points horizontally to change diameter. Double-click
+              to insert a point. This profile applies to newly generated bodies.
+            </p>
+            <div id="profileRows"></div>
+            <div class="actions">
+              <button id="addProfile">Add depth control</button
+              ><button id="resetProfile">Reset profile</button>
+            </div>
+          </div>
+          <div id="volumes" class="tab">
+            <h3>Volume by body</h3>
+            <div class="scrolltable">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Body</th>
+                    <th>m³</th>
+                    <th>US bbl</th>
+                    <th>MMbbl</th>
+                  </tr>
+                </thead>
+                <tbody id="volumeRows"></tbody>
+              </table>
+            </div>
+            <p class="small">
+              1 m³ = 6.28981077 US bbl. Generated bodies use cross-sectional
+              integration; imported bodies use convex hull depth-slice
+              estimates. Not a surveyed capacity measurement.
+            </p>
+          </div>
+          <div id="info" class="tab">
+            <h3>Well and body information</h3>
+            <div class="scrolltable">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Well / Body</th>
+                    <th>X</th>
+                    <th>Y</th>
+                    <th>Top</th>
+                    <th>Bottom</th>
+                    <th>Type</th>
+                  </tr>
+                </thead>
+                <tbody id="infoRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </body>
+</html>
