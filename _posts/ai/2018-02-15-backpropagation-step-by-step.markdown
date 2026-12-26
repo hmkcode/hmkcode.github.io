@@ -9,13 +9,17 @@ description: Backpropagation is a technique used for training neural network. Th
 
 <p style="text-align: justify;">
 	
-	<a href="http://hmkcode.github.io/images/ai/backpropagation.png">
-		<img class="size-full wp-image-315 aligncenter" src="http://hmkcode.github.io/images/ai/backpropagation.png" alt="get-location" />
+	<a href="http://hmkcode.github.io/images/ai/backpropagation-ai.jpg">
+		<img class="size-full wp-image-315 aligncenter" src="http://hmkcode.com/images/ai/backpropagation-ai.jpg" alt="get-location" />
 	</a>
-	
-	If you are building your own neural network, you will definitely need to understand how to train it.
-	Backpropagation is a commonly used technique for training neural network. There are many resources explaining the technique, 
-	but this post will explain backpropagation with concrete example in a very detailed colorful steps.
+How does a neural network learn from its mistakes?
+
+Training a neural network involves making predictions, measuring errors, and adjusting weights to improve future predictions. At the heart of this process is **backpropagation**, an algorithm that calculates how the loss changes with respect to each weight in the network.
+
+In this tutorial, we will build a simple neural network and walk through the training process step by step, using concrete numbers, visual explanations, and mathematical calculations.
+
+By the end, you will understand how a neural network learns — one weight update at a time.
+
 </p>
 
 > You can see visualization of the forward pass and backpropagation [here](https://hmkcode.com/netflow/). You can build your neural network using [**netflow.js**](https://github.com/hmkcode/netflow.js) 
