@@ -12,7 +12,7 @@ description: Backpropagation is a technique used for training neural network. Th
 	<a href="http://hmkcode.github.io/images/ai/backpropagation-ai.jpg">
 		<img class="size-full wp-image-315 aligncenter" src="http://hmkcode.com/images/ai/backpropagation-ai.jpg" alt="get-location" />
 	</a>
-<p>How does a neural network learn from its mistakes?</p>
+<p><strong>How does a neural network learn from its mistakes?</strong></p>
 
 <p>Training a neural network involves making predictions, measuring errors, and adjusting weights to improve future predictions. At the heart of this process is <strong>backpropagation</strong>, an algorithm that calculates how the loss changes with respect to each weight in the network.</p>
 
