@@ -1,0 +1,5 @@
+{%- capture pillar -%}{%- include post-pillar.html post=include.post -%}{%- endcapture -%}
+{%- assign pillar = pillar | strip -%}
+{%- if pillar != "" -%}
+<span class="pillar-label pillar-{{ pillar }}"><span class="pillar-dot" aria-hidden="true"></span>{{ pillar | capitalize }}</span>
+{%- endif -%}

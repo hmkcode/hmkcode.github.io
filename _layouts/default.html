@@ -2,10 +2,12 @@
 <html lang="en">
 {% include head.html %}
 <body>
-  <div class="content-container">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  {% include site-header.html %}
+  <main id="main-content" class="content-container">
     {{ content }}
-
-    {% include footer.html %}
-  </div>
+  </main>
+  {% include footer.html %}
+  {% include cookie-consent.html %}
 </body>
 </html>

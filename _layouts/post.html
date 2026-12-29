@@ -1,48 +1,35 @@
 ---
 layout: default
 ---
-
-<header>
-  <div class="header-small">
-    <a href="{{site.url}}{{site.baseurl}}">{{ site.name }}</a>
-  </div>
-   
-</header>
-
-<article class="post">
-  
-  <header>
-    <h1 class="post-title"> {{ page.title }}</h1> 
+{% capture era %}{% include post-era.html post=page %}{% endcapture %}
+{% assign era = era | strip %}
+<article class="post reading-column">
+  <header class="post-header">
+    {% if era == "legacy" %}
+      <a class="eyebrow" href="{{ '/pre-ai-era-human-code/' | relative_url }}">← Pre-AI Era Human Code</a>
+    {% else %}
+      <a class="eyebrow" href="{{ '/archive/' | relative_url }}">← AI archive</a>
+    {% endif %}
+    {% include pillar-label.html post=page %}
+    <h1 class="post-title">{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="post-deck">{{ page.description | strip_html | escape }}</p>{% endif %}
+    <div class="article-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time><span aria-hidden="true">·</span><span>HMKCode</span></div>
   </header>
-  <span class="post-date">
-      <time>{{ page.date | date_to_string }}</time>
-    </span>
- <!-- { % include ads.html % } -->  
-  <div class="entry-content">		
-					{{ content }}
-	</div>
- <!-- { % include ads.html % } -->  
-  <footer>
-   
-    <div class="post-tag">
-      <ul>
-        {% for tag in page.tags %}
-        <li>
-          <a href="{{ site.url }}{{ site.baseurl }}/tags#{{ tag }}">
-            <span>{{ tag }}</span>
-          </a>
-        </li>
-        {% unless forloop.last %}{% endunless %}
-        {% endfor %}
-      </ul>
-    </div>
-  </footer>
-  <!-- Disqus -->
-  <!-- {% if page.comments != false and site.disqus.id %}
-  <div class="post-disqus">
-      <section id="disqus_thread"></section>
-      {% include disqus.html %}
+  <div class="entry-content">
+    {{ content }}
   </div>
-  {% endif %} -->
-
+  {% if page.tags.size > 0 %}
+    <div class="post-tag" aria-label="Tags">
+      {% for tag in page.tags %}
+        <a href="{{ '/tags/' | relative_url }}#{{ tag | url_encode }}">{{ tag | escape }}</a>
+      {% endfor %}
+    </div>
+  {% endif %}
+  <div class="post-end">
+    {% if era == "legacy" %}
+      <a class="text-link" href="{{ '/pre-ai-era-human-code/' | relative_url }}">← More original tutorials</a>
+    {% else %}
+      <a class="text-link" href="{{ '/archive/' | relative_url }}">← More AI articles</a>
+    {% endif %}
+  </div>
 </article>

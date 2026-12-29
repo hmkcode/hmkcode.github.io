@@ -1,0 +1,13 @@
+{%- assign cover = include.post.image | default: include.post.cover | default: include.post.thumbnail -%}
+{%- capture panel -%}{%- include cover-panel.html post=include.post -%}{%- endcapture -%}
+{%- assign panel = panel | strip -%}
+{%- if panel != "" -%}
+  {%- assign cover = "/assets/images/hmkcode-illustrations.webp" -%}
+{%- endif -%}
+{%- if cover -%}
+  {%- if cover contains "://" -%}
+    {{- cover -}}
+  {%- else -%}
+    {{- cover | relative_url -}}
+  {%- endif -%}
+{%- endif -%}

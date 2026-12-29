@@ -1,0 +1,5 @@
+{%- capture panel -%}{%- include cover-panel.html post=include.post -%}{%- endcapture -%}
+{%- assign panel = panel | strip -%}
+<div class="{{ include.placement }}{% if panel != '' %} illustration-panel panel-{{ panel }}{% endif %}">
+  <img src="{{ include.cover | escape }}" alt=""{% if include.placement == "featured-art" %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+</div>

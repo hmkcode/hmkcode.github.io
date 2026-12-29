@@ -1,28 +1,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title }}{% else %}{{ site.name }}{% endif %}</title>
-
-  
-  
-  <meta name="title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.name }}{% endif %}">
-  <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.name }}{% endif %} ">
-  <meta name="keywords" content="android, kotlin, developer, java, firebase">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}HMKCode</title>
+  <meta name="title" content="{% if page.title %}{{ page.title | escape }}{% else %}HMKCode{% endif %}">
+  <meta name="description" content="{{ page.description | default: 'HMKCode explores software, AI and emerging technology through practical experiments, visual explanations and working examples.' | strip_html | escape }}">
   <meta name="robots" content="index, follow">
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="language" content="English">
   <meta name="author" content="Hani M. K.">
-  
-  <!-- CSS -->
-  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/main.css" type="text/css">
-  <!-- Font -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
-  <link href='//spoqa.github.io/spoqa-han-sans/css/SpoqaHanSans-kr.css' rel='stylesheet' type='text/css'>
-
-
-  <link rel="alternate" type="application/rss+xml" title="RSS Feed for {{ site.name }}" href="{{ site.baseurl }}/feed.xml" />
-
+  <meta name="theme-color" content="#F0EEE6">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/hmkcode-favicon.svg' | relative_url }}">
+  <link rel="alternate" type="application/rss+xml" title="RSS Feed for HMKCode" href="{{ '/feed.xml' | relative_url }}">
   {% include google-analytics.html %}
-
 </head>
-{% include cookie-consent.html %}

@@ -1,0 +1,14 @@
+{% assign article = include.post %}
+{% capture cover %}{% include article-image.html post=article %}{% endcapture %}
+{% assign cover = cover | strip %}
+<article class="article-row">
+  <a class="article-row-link" href="{% if article.link %}{{ article.link | escape }}{% else %}{{ article.url | relative_url }}{% endif %}">
+    <div class="article-row-text">
+      {% include pillar-label.html post=article %}
+      <h2>{{ article.title | escape }}</h2>
+      {% if article.description %}<p>{{ article.description | strip_html | truncate: 180 | escape }}</p>{% endif %}
+      <div class="article-meta"><time datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%b %-d, %Y" }}</time></div>
+    </div>
+    {% if cover != "" %}{% include article-cover.html post=article placement="article-thumbnail" cover=cover %}{% endif %}
+  </a>
+</article>

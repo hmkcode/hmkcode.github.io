@@ -1,28 +1,16 @@
 ---
 layout: page
 title: Archive
+description: Explore Beyond Code articles, experiments and visual explanations.
 ---
-<div class="archive">
-  <div class="archive-list">
-  {% if site.posts.size == 0 %}
-    <h2>No post found</h2>
-  {% else %}
-  {% for post in site.posts %}
-    <div class="archive-list-post">
-      {% if post.link %}
-      <a href="{{ post.link }}">
-      {% else %}
-      <a href="{{ post.url | prepend: site.baseurl }}">
-      {% endif %}  
-        <span class="archive-list-post-title">
-          {{ post.title }}
-        </span>
-        <span class="archive-list-post-date">
-          <time>| {{ post.date | date_to_string }}</time>
-        </span>
-      </a>
-    </div>
-  {% endfor %}
-  {% endif %}
-  </div>
-</div>
+<nav class="pillar-filters" aria-label="Filter articles">
+  <a href="#all" data-pillar-filter="all" aria-current="true">All</a>
+  <a href="#curiosity" class="pillar-curiosity" data-pillar-filter="curiosity"><span class="pillar-dot" aria-hidden="true"></span>Curiosity</a>
+  <a href="#observations" class="pillar-observations" data-pillar-filter="observations"><span class="pillar-dot" aria-hidden="true"></span>Observations</a>
+  <a href="#discoveries" class="pillar-discoveries" data-pillar-filter="discoveries"><span class="pillar-dot" aria-hidden="true"></span>Discoveries</a>
+  <a href="#experiments" class="pillar-experiments" data-pillar-filter="experiments"><span class="pillar-dot" aria-hidden="true"></span>Experiments</a>
+</nav>
+{% include article-list.html era="current" %}
+<p class="empty-state" data-pillar-empty hidden>No articles in this pillar yet.</p>
+<div class="collection-note">Looking for older programming tutorials? <a class="text-link" href="{{ '/pre-ai-era-human-code/' | relative_url }}">Pre-AI Era Human Code →</a></div>
+<script src="{{ '/assets/js/pillar-filter.js' | relative_url }}" defer></script>
