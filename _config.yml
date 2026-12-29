@@ -6,6 +6,7 @@
 name:               "hmkcode"
 
 author:
+  name: "Hani M. K."
   twitter:          0
   github:           0
 
@@ -87,3 +88,11 @@ homepage:
   # current = AI/editorial articles; all = also include original programming tutorials.
   scope: current
   latest_limit: 8
+
+
+# homepage:
+#   featured_mode: selected
+#   featured_post: "/observations/goodbye-code/"
+#   scope: current
+#   latest_limit: 8
+###

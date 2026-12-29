@@ -6,7 +6,7 @@ layout: default
 <article class="post reading-column">
   <header class="post-header">
     {% if era == "legacy" %}
-      <a class="eyebrow" href="{{ '/pre-ai-era-human-code/' | relative_url }}">← Pre-AI Era Human Code</a>
+      <a class="eyebrow" href="{{ '/human-code-museum/' | relative_url }}">← Human Code Museum</a>
     {% else %}
       <a class="eyebrow" href="{{ '/archive/' | relative_url }}">← AI archive</a>
     {% endif %}
@@ -17,7 +17,7 @@ layout: default
     {% endif %}
     <h1 class="post-title">{{ page.title | escape }}</h1>
     {% if page.description %}<p class="post-deck">{{ page.description | strip_html | escape }}</p>{% endif %}
-    <div class="article-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time><span aria-hidden="true">·</span><span>HMKCode</span></div>
+    <div class="article-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time><span aria-hidden="true">·</span><span>{{ site.author.name | default: site.name | escape }}</span></div>
   </header>
   <div class="entry-content">
     {{ content }}
@@ -31,7 +31,7 @@ layout: default
   {% endif %}
   <div class="post-end">
     {% if era == "legacy" %}
-      <a class="text-link" href="{{ '/pre-ai-era-human-code/' | relative_url }}">← More original tutorials</a>
+      <a class="text-link" href="{{ '/human-code-museum/' | relative_url }}">← More original tutorials</a>
     {% else %}
       <a class="text-link" href="{{ '/archive/' | relative_url }}">← More AI articles</a>
     {% endif %}

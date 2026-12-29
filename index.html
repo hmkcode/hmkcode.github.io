@@ -4,7 +4,7 @@ layout: default
 {% if paginator.page and paginator.page > 1 %}
   <section class="reading-column">
     <h1 class="page-title">Earlier posts</h1>
-    <p class="page-intro">Browse the <a href="{{ '/pre-ai-era-human-code/' | relative_url }}">Pre-AI Era Human Code</a> collection or the <a href="{{ '/archive/' | relative_url }}">AI archive</a>.</p>
+    <p class="page-intro">Browse the <a href="{{ '/human-code-museum/' | relative_url }}">Human Code Museum</a> collection or the <a href="{{ '/archive/' | relative_url }}">AI archive</a>.</p>
     {% for article in paginator.posts %}{% include article-row.html post=article %}{% endfor %}
     <nav class="pagination" aria-label="Post pages">
       {% if paginator.previous_page %}<a href="{{ paginator.previous_page_path | relative_url }}">← Previous</a>{% endif %}
@@ -50,7 +50,7 @@ layout: default
           <h1>{{ feature.title | escape }}</h1>
           {% assign feature_summary = feature.description | default: feature.excerpt | strip_html | strip_newlines | strip %}
           {% if feature_summary != "" %}<p>{{ feature_summary | truncate: 170 | escape }}</p>{% endif %}
-          <div class="article-meta"><time datetime="{{ feature.date | date_to_xmlschema }}">{{ feature.date | date: "%b %-d, %Y" }}</time><span aria-hidden="true">·</span><span>HMKCode</span></div>
+          <div class="article-meta"><time datetime="{{ feature.date | date_to_xmlschema }}">{{ feature.date | date: "%b %-d, %Y" }}</time><span aria-hidden="true">·</span><span>{{ site.author.name | default: site.name | escape }}</span></div>
           <span class="read-more">Read article <span aria-hidden="true">→</span></span>
         </div>
       </a>
@@ -60,7 +60,7 @@ layout: default
       <span class="eyebrow">HMKCode</span>
       <h1>Exploring what’s now possible.</h1>
       <p>Practical experiments and visual explanations.</p>
-      <a class="text-link" href="{{ '/pre-ai-era-human-code/' | relative_url }}">Browse the original tutorials →</a>
+      <a class="text-link" href="{{ '/human-code-museum/' | relative_url }}">Browse the original tutorials →</a>
     </section>
   {% endif %}
   <div class="editorial-grid">
@@ -79,7 +79,7 @@ layout: default
         {% endif %}
       {% endfor %}
       {% if latest_count == 0 %}
-        <p class="empty-state">No additional articles yet. <a class="text-link" href="{{ '/pre-ai-era-human-code/' | relative_url }}">Explore the original tutorials →</a></p>
+        <p class="empty-state">No additional articles yet. <a class="text-link" href="{{ '/human-code-museum/' | relative_url }}">Explore the original tutorials →</a></p>
       {% endif %}
     </section>
     {% include editorial-sidebar.html %}
