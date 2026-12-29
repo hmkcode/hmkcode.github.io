@@ -23,7 +23,7 @@ disqus:
   id:               "hmkcode"
 
 # URL
-url:                "http://hmkcode.com" # the base hostname & protocol for your site
+url:                "https://hmkcode.com" # the base hostname & protocol for your site
 # url:                "http://localhost:4000" # use this url when you develop
 baseurl:            "" # the subpath of your site, e.g. /blog
 
@@ -76,4 +76,14 @@ defaults:
 gems:
   - jekyll-paginate
 
-exclude:            [vendor]
+exclude:            [vendor, README.md]
+
+# Homepage editorial selection
+homepage:
+  # latest = newest eligible article; selected = pin a post (falls back to latest).
+  featured_mode: latest
+  # Use the existing post permalink, without the domain or baseurl.
+  featured_post: ""
+  # current = AI/editorial articles; all = also include original programming tutorials.
+  scope: current
+  latest_limit: 8

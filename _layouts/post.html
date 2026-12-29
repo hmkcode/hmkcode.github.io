@@ -10,7 +10,11 @@ layout: default
     {% else %}
       <a class="eyebrow" href="{{ '/archive/' | relative_url }}">← AI archive</a>
     {% endif %}
-    {% include pillar-label.html post=page %}
+    {% capture post_type %}{% include post-pillar.html post=page %}{% endcapture %}
+    {% assign post_type = post_type | strip %}
+    {% if post_type != "" %}
+      <a class="post-pillar-link" href="{{ '/tags/' | relative_url }}#pillar-{{ post_type }}">{% include pillar-label.html post=page %}</a>
+    {% endif %}
     <h1 class="post-title">{{ page.title | escape }}</h1>
     {% if page.description %}<p class="post-deck">{{ page.description | strip_html | escape }}</p>{% endif %}
     <div class="article-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time><span aria-hidden="true">·</span><span>HMKCode</span></div>
@@ -21,7 +25,7 @@ layout: default
   {% if page.tags.size > 0 %}
     <div class="post-tag" aria-label="Tags">
       {% for tag in page.tags %}
-        <a href="{{ '/tags/' | relative_url }}#{{ tag | url_encode }}">{{ tag | escape }}</a>
+        <a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag | escape }}</a>
       {% endfor %}
     </div>
   {% endif %}

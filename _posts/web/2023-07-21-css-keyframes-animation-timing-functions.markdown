@@ -4,10 +4,15 @@ title:  "CSS | Understanding CSS @keyframes and Animation Timing Functions"
 date:   2023-07-21 00:00:00
 categories: css
 description: CSS animations are a powerful way to add dynamic and engaging elements to your web pages. They allow you to create smooth and visually appealing transitions between different states of an element. Among the various techniques available in CSS animations, @keyframes and animation-timing-function play crucial roles in defining animation behavior. 
+era: legacy
+pillar: curiosity
+tags: [curiosity, css, animation]
+image: /assets/images/covers/css-animation.png
+image_alt: "Timing curves showing linear, ease-in and ease-out animation"
 ---
 
 
-![java-jasper.jpg]({{ "/images/web/animation-timing-functions.png" | absolute_url }})
+![Animation timing curves]({{ "/assets/images/covers/css-animation.png" | relative_url }})
 
 CSS animations are a powerful way to add dynamic and engaging elements to your web pages. They allow you to create smooth and visually appealing transitions between different states of an element. Among the various techniques available in CSS animations, @keyframes and animation-timing-function play crucial roles in defining animation behavior.
 

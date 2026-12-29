@@ -1,6 +1,20 @@
-{%- assign pillar = include.post.pillar | default: "" | downcase -%}
-{%- if pillar == "" and include.post.url contains "/backpropagation-step-by-step/" -%}
-curiosity
-{%- elsif pillar == "curiosity" or pillar == "observations" or pillar == "discoveries" or pillar == "experiments" -%}
-{{- pillar -}}
+{%- assign normalized_pillar = include.post.pillar | default: "" | downcase | strip -%}
+{%- assign pillar_candidates = include.post.tags | concat: include.post.categories -%}
+{%- if normalized_pillar == "" -%}
+  {%- for candidate_type in pillar_candidates -%}
+    {%- assign candidate_type = candidate_type | downcase | strip -%}
+    {%- case candidate_type -%}
+      {%- when "c", "curiosity" -%}{%- assign normalized_pillar = "curiosity" -%}
+      {%- when "o", "observation", "observations" -%}{%- assign normalized_pillar = "observations" -%}
+      {%- when "d", "discovery", "discoveries" -%}{%- assign normalized_pillar = "discoveries" -%}
+      {%- when "e", "experiment", "experiments" -%}{%- assign normalized_pillar = "experiments" -%}
+    {%- endcase -%}
+    {%- if normalized_pillar != "" -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
 {%- endif -%}
+{%- case normalized_pillar -%}
+  {%- when "c", "curiosity" -%}curiosity
+  {%- when "o", "observation", "observations" -%}observations
+  {%- when "d", "discovery", "discoveries" -%}discoveries
+  {%- when "e", "experiment", "experiments" -%}experiments
+{%- endcase -%}

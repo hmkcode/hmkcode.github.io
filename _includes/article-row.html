@@ -6,7 +6,8 @@
     <div class="article-row-text">
       {% include pillar-label.html post=article %}
       <h2>{{ article.title | escape }}</h2>
-      {% if article.description %}<p>{{ article.description | strip_html | truncate: 180 | escape }}</p>{% endif %}
+      {% assign row_summary = article.description | default: article.excerpt | strip_html | strip_newlines | strip %}
+      {% if row_summary != "" %}<p>{{ row_summary | truncate: 180 | escape }}</p>{% endif %}
       <div class="article-meta"><time datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%b %-d, %Y" }}</time></div>
     </div>
     {% if cover != "" %}{% include article-cover.html post=article placement="article-thumbnail" cover=cover %}{% endif %}

@@ -12,15 +12,32 @@ layout: default
     </nav>
   </section>
 {% else %}
-  {% assign feature = nil %}
-  {% for article in site.posts %}
-    {% capture era %}{% include post-era.html post=article %}{% endcapture %}
-    {% assign era = era | strip %}
-    {% if era == "current" %}
-      {% if feature == nil %}{% assign feature = article %}{% endif %}
-      {% if article.featured == true %}{% assign feature = article %}{% break %}{% endif %}
+  {% assign home_scope = site.homepage.scope | default: "current" %}
+  {% assign feature_mode = site.homepage.featured_mode | default: "latest" %}
+  {% assign selected_url = site.homepage.featured_post | default: "" | strip %}
+  {% assign latest_limit = site.homepage.latest_limit | default: 8 | plus: 0 %}
+  {% assign newest = nil %}
+  {% assign pinned = nil %}
+  {% assign explicitly_selected = nil %}
+  {% for candidate in site.posts %}
+    {% capture candidate_era %}{% include post-era.html post=candidate %}{% endcapture %}
+    {% assign candidate_era = candidate_era | strip %}
+    {% if home_scope == "all" or candidate_era == "current" %}
+      {% unless newest %}{% assign newest = candidate %}{% endunless %}
+      {% if candidate.featured == true and pinned == nil %}{% assign pinned = candidate %}{% endif %}
+    {% endif %}
+    {% if selected_url != "" and candidate.url == selected_url %}
+      {% assign explicitly_selected = candidate %}
     {% endif %}
   {% endfor %}
+  {% assign feature = newest %}
+  {% if feature_mode == "selected" %}
+    {% if selected_url != "" %}
+      {% if explicitly_selected %}{% assign feature = explicitly_selected %}{% endif %}
+    {% elsif pinned %}
+      {% assign feature = pinned %}
+    {% endif %}
+  {% endif %}
 
   {% if feature %}
     {% capture cover %}{% include article-image.html post=feature %}{% endcapture %}
@@ -31,7 +48,8 @@ layout: default
         <div class="featured-copy">
           {% include pillar-label.html post=feature %}
           <h1>{{ feature.title | escape }}</h1>
-          {% if feature.description %}<p>{{ feature.description | strip_html | truncate: 170 | escape }}</p>{% endif %}
+          {% assign feature_summary = feature.description | default: feature.excerpt | strip_html | strip_newlines | strip %}
+          {% if feature_summary != "" %}<p>{{ feature_summary | truncate: 170 | escape }}</p>{% endif %}
           <div class="article-meta"><time datetime="{{ feature.date | date_to_xmlschema }}">{{ feature.date | date: "%b %-d, %Y" }}</time><span aria-hidden="true">·</span><span>HMKCode</span></div>
           <span class="read-more">Read article <span aria-hidden="true">→</span></span>
         </div>
@@ -52,14 +70,16 @@ layout: default
       {% for article in site.posts %}
         {% capture era %}{% include post-era.html post=article %}{% endcapture %}
         {% assign era = era | strip %}
-        {% if era == "current" and article.url != feature.url %}
+        {% if home_scope == "all" or era == "current" %}
+        {% unless article.url == feature.url %}
           {% include article-row.html post=article %}
           {% assign latest_count = latest_count | plus: 1 %}
-          {% if latest_count == 8 %}{% break %}{% endif %}
+          {% if latest_count >= latest_limit %}{% break %}{% endif %}
+        {% endunless %}
         {% endif %}
       {% endfor %}
       {% if latest_count == 0 %}
-        <p class="empty-state">New articles will appear here as they are published.</p>
+        <p class="empty-state">No additional articles yet. <a class="text-link" href="{{ '/pre-ai-era-human-code/' | relative_url }}">Explore the original tutorials →</a></p>
       {% endif %}
     </section>
     {% include editorial-sidebar.html %}

@@ -4,9 +4,14 @@ title:  "Creating Dynamic and Draggable Points on a Line with Smooth Transitions
 date:   2024-07-27 00:00:00
 categories: js
 description: In the ever-evolving world of web development, interactive elements enhance user experience by making web pages more engaging and intuitive. One such feature is creating dynamic and draggable points on a line, which can be used in various applications like data visualization, interactive timelines, or educational tools. This blog post delves into how to implement draggable points on a line with smooth transitions to handle overlaps and ensure a seamless user experience. 
+era: legacy
+pillar: experiments
+tags: [experiments, javascript, interaction]
+image: /assets/images/covers/draggable-points.png
+image_alt: "Diagram of draggable points shifting along a line"
 ---
 
-![java-jasper.jpg]({{ "/images/web/tripline.gif" | absolute_url }})
+![Draggable points and smooth transitions]({{ "/assets/images/covers/draggable-points.png" | relative_url }})
 
 
 ### Introduction:

@@ -1,8 +1,10 @@
 {%- assign article_year = include.post.date | date: "%Y" | plus: 0 -%}
 {%- assign editorial_year = site.editorial_start_year | default: 2025 | plus: 0 -%}
+{%- capture era_pillar -%}{%- include post-pillar.html post=include.post -%}{%- endcapture -%}
+{%- assign era_pillar = era_pillar | strip -%}
 {%- if include.post.era == "legacy" -%}
 legacy
-{%- elsif include.post.era == "ai" or include.post.categories contains "ai" or article_year >= editorial_year -%}
+{%- elsif include.post.era == "ai" or include.post.era == "current" or era_pillar != "" or include.post.categories contains "ai" or article_year >= editorial_year -%}
 current
 {%- else -%}
 legacy

@@ -1,13 +1,46 @@
-{%- assign cover = include.post.image | default: include.post.cover | default: include.post.thumbnail -%}
-{%- capture panel -%}{%- include cover-panel.html post=include.post -%}{%- endcapture -%}
-{%- assign panel = panel | strip -%}
-{%- if panel != "" -%}
-  {%- assign cover = "/assets/images/hmkcode-illustrations.webp" -%}
+{%- assign image_path = include.post.image | default: include.post.cover | default: include.post.thumbnail -%}
+{%- capture image_panel -%}{%- include cover-panel.html post=include.post -%}{%- endcapture -%}
+{%- assign image_panel = image_panel | strip -%}
+{%- if image_panel != "" -%}
+  {%- assign image_path = "/assets/images/hmkcode-illustrations.webp" -%}
 {%- endif -%}
-{%- if cover -%}
-  {%- if cover contains "://" -%}
-    {{- cover -}}
+{%- comment -%}When no explicit cover is supplied, try the first plain HTML or Markdown image. Liquid-based image URLs should be supplied as front matter.{%- endcomment -%}
+{%- unless image_path -%}
+  {%- assign html_images = include.post.content | split: '<img' -%}
+  {%- if html_images.size > 1 -%}
+    {%- assign first_img = html_images[1] | split: '>' | first -%}
+    {%- if first_img contains 'src="' -%}
+      {%- assign image_path = first_img | split: 'src="' | last | split: '"' | first -%}
+    {%- elsif first_img contains "src='" -%}
+      {%- assign image_path = first_img | split: "src='" | last | split: "'" | first -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- unless image_path -%}
+    {%- assign md_images = include.post.content | split: '![' -%}
+    {%- if md_images.size > 1 and md_images[1] contains '](' -%}
+      {%- assign image_path = md_images[1] | split: '](' | last | split: ')' | first | split: ' ' | first -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endunless -%}
+{%- assign image_path = image_path | default: "" | strip -%}
+{%- assign image_prefix = image_path | slice: 0, 1 -%}
+{%- assign prefix_https = image_path | slice: 0, 8 -%}
+{%- assign prefix_http = image_path | slice: 0, 7 -%}
+{%- if prefix_https == "https://" or prefix_http == "http://" -%}
+  {{- image_path -}}
+{%- elsif image_prefix == "/" -%}
+  {%- assign base_path = site.baseurl | default: "" -%}
+  {%- assign base_length = base_path | size -%}
+  {%- assign path_start = image_path | slice: 0, base_length -%}
+  {%- assign after_base = image_path | slice: base_length, 1 -%}
+  {%- if base_path != "" and path_start == base_path and after_base == "/" -%}
+    {{- image_path -}}
   {%- else -%}
-    {{- cover | relative_url -}}
+    {{- image_path | relative_url -}}
+  {%- endif -%}
+{%- elsif image_path != "" -%}
+  {%- comment -%}A plain file path in front matter is relative to the site root.{%- endcomment -%}
+  {%- if include.post.image or include.post.cover or include.post.thumbnail -%}
+    {{- image_path | prepend: "/" | relative_url -}}
   {%- endif -%}
 {%- endif -%}

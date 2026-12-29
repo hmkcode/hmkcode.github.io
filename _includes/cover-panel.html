@@ -1,9 +1,7 @@
-{%- assign cover = include.post.image | default: include.post.cover | default: include.post.thumbnail -%}
-{%- assign panel = include.post.cover_panel | default: "" | downcase -%}
-{%- if cover == nil or cover == "" -%}
-  {%- if panel == "" and include.post.url contains "/backpropagation-step-by-step/" -%}
-gradient
-  {%- elsif panel == "human" or panel == "gradient" or panel == "writing" or panel == "agent" -%}
-{{- panel -}}
+{%- assign panel_cover = include.post.image | default: include.post.cover | default: include.post.thumbnail -%}
+{%- assign panel_choice = include.post.cover_panel | default: "" | downcase -%}
+{%- if panel_cover == nil or panel_cover == "" -%}
+  {%- if panel_choice == "human" or panel_choice == "gradient" or panel_choice == "writing" or panel_choice == "agent" -%}
+    {{- panel_choice -}}
   {%- endif -%}
 {%- endif -%}
