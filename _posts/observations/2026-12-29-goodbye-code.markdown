@@ -14,23 +14,26 @@ description: On the abundance of software, the disappearance of coding as we kne
 
 ## The div question no one is asking anymore!
 
-There was a time when people came to this blog to learn *how to center text inside a div*, one of its most visited topics.
+There was a time when people came to this blog to learn *how to center text inside a div*, one of its most visited topics!
 
-Others came to explore more advanced topics, such as backpropagation, to understand some of the concepts behind what once seemed like science fiction and has become today's reality: AI.
+Others came to explore more advanced topics, such as backpropagation, to understand some of the concepts behind what once seemed like science fiction but has since become part of our everyday reality: AI.
 
 Some were experienced programmers looking to recall a forgotten detail, while others were students working on assignments or graduation projects.
 
 Having reached roughly **10 million unique visitors** over the past decade, I hope this modest blog has played a small part in helping someone, somewhere, understand something better.
 
-Today, this blog receives **roughly a tenth of the traffic it once did**. Although I cannot attribute this decline entirely to AI, I suspect it reflects something much larger that we are already experiencing.
+Today, this blog receives **roughly a tenth of the traffic it once did**. Although I cannot attribute this decline entirely to AI, I suspect it reflects a much broader transformation that is already underway.
 
-**The need to build things has certainly not disappeared.** People have simply found a different way to achieve their desired results, often without installing an IDE, configuring a machine, navigating lengthy API documentation, watching tutorials or piecing together answers on Stack Overflow or asking what previously considered as frequetly asked questions.
+**The need to build things has certainly not disappeared.** People have simply found a different way to turn their ideas into reality, often without having to install an IDE, configure a development environment, navigate lengthy API documentation, watch tutorials or piece together answers on Stack Overflow.
+
+Many of the questions that were once frequently asked no longer need to be asked explicitly.
 
 *If people can ask for an entire application, how often will they need to ask how to center a div?*
 
 For decades, learning to write code was a means of creating software. Today, that relationship is beginning to change.
 
 What I am witnessing through the declining readership of this small programming blog may be part of a much larger paradox: **we are producing more code while asking fewer questions about how to write it.**
+
 
 
 ## More code, fewer questions
