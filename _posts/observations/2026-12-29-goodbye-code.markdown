@@ -33,7 +33,7 @@ Many of the questions that were once frequently asked no longer need to be asked
 
 For decades, learning to write code was a means of creating software. Today, that relationship is beginning to change.
 
-What I am witnessing through the declining readership of this small programming blog may be part of a much larger paradox: **we are producing more code while asking fewer questions about how to write it.**
+What I am witnessing through the declining readership of this small programming blog may be part of a much larger paradox: we are producing **more code** while asking **fewer questions** about how to write it.
 
 
 
@@ -73,7 +73,7 @@ But I wonder how much of this collective record of human reasoning, experimentat
 
 Yet the implications of this transformation extend beyond how we acquire and share programming knowledge. By reducing the difficulty of creating software, we are also changing the economics upon which an entire industry was built.
 
-*If writing software is becoming easier, what happens to the businesses whose competitive advantage depended on the **complexity** of building it?*
+*If writing software is becoming easier, what happens to the businesses whose **competitive advantage** depended on the **complexity** of building it?*
 
 
 ## Complexity as a competitive advantage!
@@ -84,13 +84,13 @@ Over the following fifteen years, software transformed industry after industry.
 
 In late 2026, entrepreneur Andrew Wilkinson offered a darker sequel: *Software Ate the World. Now It's Starving to Death*.
 
-For decades, the complexity of creating software provided a natural barrier to competition. It was often more economically viable to pay for an existing software product than to acquire the skills, time and resources needed to build an alternative.
+For decades, the complexity of creating software served as a natural barrier to competition. Adopting an existing product, even if it only partially met one's needs, was often more economical than building a custom solution. Investments in training, integrations and business processes made building an alternative even less attractive.
 
 _What happens when the cost of building that alternative begins to collapse?_
 
 Of course, the value of a software business extends beyond its code. Distribution, trust, proprietary data, integrations and customer relationships remain substantial competitive advantages.
 
-But some companies may discover that their principal competitive advantage was simply that software used to be difficult to make.
+But some companies may discover that their **principal competitive advantage** was simply that software used to be **difficult to make**.
 
 There is, however, another interesting interpretation of the starving-software metaphor.
 
@@ -102,8 +102,9 @@ Perhaps the software we have built so far tells us more about what we could affo
 
 What we see today may represent only the tip of an iceberg, beneath which lies a potentially enormous pool of unmet human needs.
 
-As code becomes less expensive and easier to generate, some of these previously invisible needs may become visible opportunities.
+As code becomes less expensive and easier to generate, some of these previously invisible needs may become **visible opportunities**.
 
 Software may be starving in one commercial sense while preparing for its greatest expansion in another.
 
 And we are already beginning to see what happens when the ability to create software reaches people who have always had the need, but never the means, to build it.
+
