@@ -7,7 +7,7 @@ pillar: observations
 tags: [observations, ai, software, programming]
 featured: true
 coming_soon: true
-image: /images/observations/goodbye-code.png
+image: /images/observations/goodbye-code-social.jpg
 image_alt: "A vintage computer displaying its final line of code beside a sunset over blue mountains."
 description: On the abundance of software, the disappearance of coding as we knew it, and what comes next."
 ---
@@ -38,7 +38,7 @@ What I am witnessing through the declining readership of this small programming 
 
 ## More code, fewer questions
 
-We invented a machine and then spent decades simplifying the way we communicate with it. **Much of the history of programming can be seen as an ongoing effort to escape its own complexity.**. Successive generations of programming languages, libraries, frameworks and cloud services progressively reduced the amount of code we needed to write. We even turned to no-code platforms in an attempt to overcome some of that complexity.
+We invented a machine and then spent decades simplifying the way we communicate with it. **Much of the history of programming can be seen as an ongoing effort to escape its own complexity**. Successive generations of programming languages, libraries, frameworks and cloud services progressively reduced the amount of code we needed to write. We even turned to no-code platforms in an attempt to overcome some of that complexity.
 
 We spent decades learning the language of computers, building an entire academic discipline, an economy, countless careers and even a way of life around what once seemed to be a uniquely human skill.
 
