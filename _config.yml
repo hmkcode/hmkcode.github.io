@@ -60,18 +60,42 @@ sass:
 
 # Scopes
 defaults:
-  -
-    scope:
-      path:         ""
-      type:         "pages"
+  - scope:
+      path: ""
+      type: "pages"
     values:
-      layout:       "page"
-  -
-    scope:
-      path:         ""
-      type:         "posts"
+      layout: "page"
+
+  - scope:
+      path: ""
+      type: "posts"
     values:
-      layout:       "post"
+      layout: "post"
+      include_cover: false
+
+  - scope:
+      path: "_posts/curiosity"
+      type: "posts"
+    values:
+      include_cover: true
+
+  - scope:
+      path: "_posts/observations"
+      type: "posts"
+    values:
+      include_cover: true
+
+  - scope:
+      path: "_posts/discoveries"
+      type: "posts"
+    values:
+      include_cover: true
+
+  - scope:
+      path: "_posts/experiments"
+      type: "posts"
+    values:
+      include_cover: true
 
 # jekyll-seo-tag, see: http://www.rubydoc.info/gems/jekyll-seo-tag/1.2.0
 gems:

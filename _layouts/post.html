@@ -19,6 +19,16 @@ layout: default
     {% if page.description %}<p class="post-deck">{{ page.description | strip_html | escape }}</p>{% endif %}
     <div class="article-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time><span aria-hidden="true">·</span><span>{{ site.author.name | default: site.name | escape }}</span></div>
   </header>
+
+   {% if page.image and page.include_cover == true %}
+    <div class="article-cover" style="margin: 24px 0;">
+      <img src="{{ page.image | relative_url }}"
+           alt="{{ page.image_alt | default: page.title | escape }}"
+           style="width: 100%; height: auto; display: block;">
+    </div>
+   {% endif %}
+
+
   <div class="entry-content">
     {{ content }}
   </div>
