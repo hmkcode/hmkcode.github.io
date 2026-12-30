@@ -12,9 +12,9 @@ image_alt: "A vintage computer displaying its final line of code beside a sunset
 description: On the abundance of software, the disappearance of coding as we knew it, and what comes next."
 ---
 
-## The div question no one is asking anymore!
+## The ```<div>``` question no one is asking anymore!
 
-There was a time when people came to this blog to learn *how to center text inside a div*, one of its most visited topics!
+There was a time when people came to this blog to learn *how to center text inside a ```<div>```*, one of its most visited topics!
 
 Others came to explore more advanced topics, such as backpropagation, to understand some of the concepts behind what once seemed like science fiction but has since become part of our everyday reality: AI.
 
@@ -38,11 +38,11 @@ What I am witnessing through the declining readership of this small programming 
 
 ## More code, fewer questions
 
-We invented a machine and then spent decades simplifying the way we communicate with it. In many ways, the history of programming is **the history of escaping its own complexity**. Successive generations of programming languages, libraries, frameworks and cloud services progressively reduced the amount of code we needed to write. We even turned to no-code platforms in an attempt to overcome some of that complexity.
+We invented a machine and then spent decades simplifying the way we communicate with it. **Much of the history of programming can be seen as an ongoing effort to escape its own complexity.**. Successive generations of programming languages, libraries, frameworks and cloud services progressively reduced the amount of code we needed to write. We even turned to no-code platforms in an attempt to overcome some of that complexity.
 
 We spent decades learning the language of computers, building an entire academic discipline, an economy, countless careers and even a way of life around what once seemed to be a uniquely human skill.
 
-And now, almost overnight, we find ourselves confronting the possibility that programming, as we have known it, may be approaching a **solved problem**, and that perhaps the most natural way to communicate with computers was something we had possessed all along: our own language.
+And now, almost overnight, programming as we have known it may have changed forever. Perhaps the only language we need to communicate with machines is one we have possessed all along: our own. **Problem solved!**
 
 In 2023, Andrej Karpathy captured this shift in a single sentence:
 
@@ -75,4 +75,4 @@ Yet the implications of this transformation extend beyond how we acquire and sha
 *If writing software is becoming easier, what happens to the businesses whose competitive advantage depended on the difficulty of writing it?*
 
 
-## When dificalty was your principal competiviate advantage!
+## When dificalty was a competiviate advantage!
