@@ -14,17 +14,18 @@
   <meta property="og:description" content="{{ page.description | default: 'hmkcode explores software, AI and emerging technology through practical experiments, visual explanations and working examples.' | strip_html | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
-  {% if page.image %}
-  <meta property="og:image" content="{{ page.image | absolute_url }}">
-  {% endif %}
+  {% if social_image %}
+<meta property="og:image" content="{{ social_image | absolute_url }}">
+<meta property="og:image:secure_url" content="{{ social_image | absolute_url }}">
+{% endif %}
 
   <!-- Twitter / X Card -->
-  <meta name="twitter:card" content="{% if page.image %}summary_large_image{% else %}summary{% endif %}">
+   <meta name="twitter:card" content="{% if social_image %}summary_large_image{% else %}summary{% endif %}">
   <meta name="twitter:title" content="{{ page.title | default: site.name | escape }}">
   <meta name="twitter:description" content="{{ page.description | default: 'hmkcode explores software, AI and emerging technology through practical experiments, visual explanations and working examples.' | strip_html | escape }}">
-  {% if page.image %}
-  <meta name="twitter:image" content="{{ page.image | absolute_url }}">
-  {% endif %}
+ {% if social_image %}
+<meta name="twitter:image" content="{{ social_image | absolute_url }}">
+{% endif %}
 
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/hmkcode-favicon.svg' | relative_url }}">

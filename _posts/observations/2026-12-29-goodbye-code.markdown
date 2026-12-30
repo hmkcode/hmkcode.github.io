@@ -8,8 +8,9 @@ tags: [observations, ai, software, programming]
 featured: true
 coming_soon: true
 image: /images/observations/goodbye-code-social.jpg
+social_image: /images/observations/goodbye-code-share-700.jpg
 image_alt: "A vintage computer displaying its final line of code beside a sunset over blue mountains."
-description: On the abundance of software, the disappearance of coding as we knew it, and what comes next."
+description: On the abundance of software, the disappearance of coding as we knew it, and what comes next.
 ---
 
 ## The ```<div>``` question no one is asking anymore!
@@ -72,7 +73,37 @@ But I wonder how much of this collective record of human reasoning, experimentat
 
 Yet the implications of this transformation extend beyond how we acquire and share programming knowledge. By reducing the difficulty of creating software, we are also changing the economics upon which an entire industry was built.
 
-*If writing software is becoming easier, what happens to the businesses whose competitive advantage depended on the difficulty of writing it?*
+*If writing software is becoming easier, what happens to the businesses whose competitive advantage depended on the **complexity** of building it?*
 
 
-## When dificalty was a competiviate advantage!
+## Complexity as a competitive advantage!
+
+In 2011, Marc Andreessen published his famous essay, *Why Software Is Eating the World*.
+
+Over the following fifteen years, software transformed industry after industry.
+
+In late 2026, entrepreneur Andrew Wilkinson offered a darker sequel: *Software Ate the World. Now It's Starving to Death*.
+
+For decades, the complexity of creating software provided a natural barrier to competition. It was often more economically viable to pay for an existing software product than to acquire the skills, time and resources needed to build an alternative.
+
+_What happens when the cost of building that alternative begins to collapse?_
+
+Of course, the value of a software business extends beyond its code. Distribution, trust, proprietary data, integrations and customer relationships remain substantial competitive advantages.
+
+But some companies may discover that their principal competitive advantage was simply that software used to be difficult to make.
+
+There is, however, another interesting interpretation of the starving-software metaphor.
+
+For decades, software has had an enormous appetite for transforming human activity, but our capacity to build it has been relatively limited. A useful application had to justify its development costs, compete for priorities and find someone with the right skills to build it.
+
+How many useful applications never came into existence because they served too few people, promised too little revenue or could not compete for an engineering team's time?
+
+Perhaps the software we have built so far tells us more about what we could afford to build than about what we actually needed.
+
+What we see today may represent only the tip of an iceberg, beneath which lies a potentially enormous pool of unmet human needs.
+
+As code becomes less expensive and easier to generate, some of these previously invisible needs may become visible opportunities.
+
+Software may be starving in one commercial sense while preparing for its greatest expansion in another.
+
+And we are already beginning to see what happens when the ability to create software reaches people who have always had the need, but never the means, to build it.
