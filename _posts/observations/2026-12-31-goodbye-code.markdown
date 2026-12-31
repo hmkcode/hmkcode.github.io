@@ -173,21 +173,7 @@ We create because we are curious. Because we encounter problems. Because we want
 
 **Programming was one extraordinarily powerful expression of those impulses. It was never their source.**
 
-Perhaps it is time to revisit the ideas we once considered beyond our reach because we lacked the knowledge, time or resources to pursue them.
-
-It is an opportunity to address some of those previously unmet human needs, explore possibilities we might once have dismissed and **become more ambitious about what we ask of technology.**
-
-Coding as we know it may change forever, but the human aspirations behind the software we create need not change with it.
-
-As machines become increasingly capable of implementing our ideas, perhaps we can devote more of our attention to understanding what is worth creating and why.
-
-Of course, this transformation comes with legitimate concerns. People may lose jobs, economic opportunities and even a familiar sense of who they are.
-
-We should not assume that the opportunities created by this transformation will compensate everyone who experiences its losses.
-
-**We should work to make this transition humane, rather than merely efficient.**
-
-Yet even when we welcome a transformation, saying goodbye to something familiar is not always easy.
+Coding as we know it may change forever, but the human desire to create, solve problems and explore new possibilities remains. Yet even when we welcome new ways of doing so, saying goodbye to something familiar is not always easy.
 
 
 ## See you on the other side!
