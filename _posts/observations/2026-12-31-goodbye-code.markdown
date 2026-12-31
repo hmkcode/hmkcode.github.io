@@ -15,8 +15,6 @@ description: On the abundance of software, the disappearance of coding as we kne
 
 ## The ```<div>``` question no one is asking anymore!
 
-## The ```<div>``` question no one is asking anymore!
-
 There was a time when people came to this blog to learn *how to center text inside a ```div```*, one of its most visited topics.[^1]
 
 Others came to explore more advanced topics, such as backpropagation, to understand some of the concepts behind what once seemed like science fiction but has since become part of our everyday reality: AI.
@@ -28,8 +26,6 @@ Having reached roughly **10 million unique visitors** over the past decade, I ho
 Today, this blog receives **roughly a tenth of the traffic it once did**. Although I cannot attribute this decline entirely to AI, I suspect it reflects a much broader transformation that is already underway.
 
 **The need to build things and ask questions along the way has certainly not disappeared.** People have simply found a different way to turn their ideas into reality, often without having to install an IDE, configure a development environment, navigate lengthy API documentation, watch tutorials or even visit programming blogs like this one to find solutions to the problems they encounter.
-
-Many of the questions that were once frequently asked in public are now being addressed in private conversations with AI.
 
 *If people can ask for an entire application, how often will they need to know how to center text inside a div?*
 
@@ -48,7 +44,7 @@ We invented a machine and then spent decades simplifying the way we communicate 
 
 In many ways, **the history of programming is filled with attempts to escape its own complexity.**
 
-Successive generations of programming languages, libraries, frameworks and cloud services progressively reduced the amount of code we needed to write. We even turned to no-code platforms in an attempt to overcome some of that complexity.
+Successive generations of programming languages, libraries, frameworks, no-code platforms and cloud services progressively reduced the amount of code we needed to write. 
 
 Our attempts to escape this complexity gave rise to an entire ecosystem of books, programming blogs, online courses, tutorials and communities. We relied on collective knowledge sharing and human reasoning to answer the countless questions we encountered while trying to turn our ideas into working software.
 
@@ -135,7 +131,7 @@ In 2025, [Apple reviewed over 9.1 million App Store submissions](https://www.app
 
 These figures do not tell us how many of those submissions were AI-generated, but they illustrate the scale of the challenge of evaluating software.
 
-As the barriers to creating software diminish, the challenges associated with evaluating its quality, reliability and usefulness may become even more pronounced.
+As software becomes easier to create, the challenges associated with evaluating its quality, reliability and usefulnes may become harder.
 
 But where will the expertise required to perform these activities come from?
 
