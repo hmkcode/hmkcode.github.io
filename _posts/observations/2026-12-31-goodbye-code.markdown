@@ -188,7 +188,7 @@ There was something almost magical about that experience. Coding gave us the pow
 
 **Perhaps the magic was never in the code itself, but in the power it gave us to create something new.**
 
-Looking back, I am particularly proud to have been part of a community of people who took the time to share what they knew with strangers across the world.
+Looking back, I am particularly proud to have been part of a community of people who took the time to share what they knew with others across the world.
 
 The knowledge shared through tutorials, libraries, documentation, open-source contributions and countless answers to programming questions helped build the very world in which today's machines learned to create.
 
