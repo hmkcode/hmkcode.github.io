@@ -10,7 +10,7 @@ coming_soon: true
 image: /images/observations/goodbye-code-social.jpg
 social_image: /images/observations/goodbye-code-share-700.jpg
 image_alt: "A vintage computer displaying its final line of code beside a sunset over blue mountains."
-description: On the abundance of software, the disappearance of coding as we knew it, and what comes next.
+description: A personal reflection on saying goodbye to an era of coding and embracing new possibilities in the age of AI.
 ---
 
 ## The ```<div>``` question no one is asking anymore!
